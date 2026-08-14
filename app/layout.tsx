@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import React from "react";
 import "./globals.css";
+import { RoutePrefetcher } from "@/components/RoutePrefetcher";
 
 export const metadata: Metadata = {
   title: "VANTA | AI Cybersecurity Command Center",
@@ -30,6 +32,8 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-vanta-bg text-vanta-text antialiased min-h-screen selection:bg-vanta-green/20 selection:text-vanta-green overflow-x-hidden">
+        {/* Silently prefetches all app routes in the background on first load */}
+        <RoutePrefetcher />
         {children}
       </body>
     </html>

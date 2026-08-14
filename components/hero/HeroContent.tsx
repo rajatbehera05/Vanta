@@ -2,12 +2,17 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Cpu, ShieldCheck } from "lucide-react";
+import { ArrowRight, Cpu } from "lucide-react";
 
-export function HeroContent() {
+interface HeroContentProps {
+  onOpenLogin: () => void;
+  onOpenSignUp: () => void;
+}
+
+export function HeroContent({ onOpenLogin, onOpenSignUp }: HeroContentProps) {
   return (
     <div className="flex flex-col items-start max-w-xl z-20">
-      {/* Small Technical Status Indicator */}
+      {/* Status badge */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
@@ -20,7 +25,7 @@ export function HeroContent() {
         </span>
       </motion.div>
 
-      {/* Main Headline */}
+      {/* Headline */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -48,24 +53,24 @@ export function HeroContent() {
         transition={{ duration: 0.8, delay: 0.8 }}
         className="flex flex-wrap items-center gap-4 w-full sm:w-auto"
       >
-        {/* Primary CTA: Request Demo */}
-        <a
-          href="#demo"
+        {/* Primary CTA — triggers Sign Up */}
+        <button
+          onClick={onOpenSignUp}
           className="group relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-vanta-green text-vanta-bg font-semibold text-base shadow-xl shadow-vanta-green/25 hover:shadow-vanta-green/45 hover:bg-vanta-green/95 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
         >
-          <span>Request Demo</span>
+          <span>Enter Command Center</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </a>
+        </button>
 
-        {/* Secondary CTA: Watch Overview */}
+        {/* Secondary CTA — triggers Login */}
         <button
-          onClick={() => alert("Watch Overview Video Modal coming in full version.")}
+          onClick={onOpenLogin}
           className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-vanta-card/80 border border-vanta-border hover:border-vanta-green/40 text-vanta-text hover:text-vanta-green font-medium text-base backdrop-blur-md transition-all duration-300 hover:bg-vanta-card-hover hover:-translate-y-0.5"
         >
           <div className="w-6 h-6 rounded-full bg-vanta-green/10 flex items-center justify-center border border-vanta-green/30 group-hover:scale-110 group-hover:bg-vanta-green/20 transition-all">
-            <Play className="w-3 h-3 text-vanta-green fill-vanta-green ml-0.5" />
+            <Cpu className="w-3.5 h-3.5 text-vanta-green" />
           </div>
-          <span>Watch Overview</span>
+          <span>Threat Intelligence</span>
         </button>
       </motion.div>
     </div>

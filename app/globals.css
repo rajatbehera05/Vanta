@@ -2,42 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  
-  --bg-primary: #03070B;
-  --bg-secondary: #071016;
-  --green-primary: #18F06E;
-  --green-secondary: #00C96B;
-  --cyan-primary: #29E6D0;
-  --text-primary: #F5F7F7;
-  --text-secondary: #8C989D;
-}
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    
+    --bg-primary: #03070B;
+    --bg-secondary: #071016;
+    --green-primary: #18F06E;
+    --green-secondary: #00C96B;
+    --cyan-primary: #29E6D0;
+    --text-primary: #F5F7F7;
+    --text-secondary: #8C989D;
+  }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html, body {
-  background-color: #03070B;
-  color: #F5F7F7;
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
+  html {
+    background-color: #03070B !important;
+    color: #F5F7F7 !important;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
 
-::selection {
-  background-color: rgba(24, 240, 110, 0.2);
-  color: #18F06E;
+  body {
+    background-color: #03070B !important;
+    color: #F5F7F7 !important;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+    background-color: transparent;
+  }
+
+  option {
+    background-color: #071016 !important;
+    color: #F5F7F7 !important;
+  }
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #03070B;
@@ -92,16 +116,11 @@ html, body {
   text-shadow: 0 0 20px rgba(41, 230, 208, 0.5);
 }
 
-/* Scanline effect */
-.scanline-overlay {
-  position: relative;
-  overflow: hidden;
+/* Scrollbar hiding utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-.scanline-overlay::after {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(24, 240, 110, 0.4), transparent);
-  animation: scanline 6s linear infinite;
-  pointer-events: none;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
